@@ -31,7 +31,8 @@ func (s *Server) Handler() http.Handler { return s.mux }
 
 // Listen 起服务，addr 形如 ":8080"。
 func (s *Server) Listen(addr string) error {
-	return http.ListenAndServe(addr, s.mux)
+	srv := &http.Server{Addr: addr, Handler: s.mux, ReadHeaderTimeout: 10 * time.Second}
+	return srv.ListenAndServe()
 }
 
 // writeBody 是 /write 的请求体。
